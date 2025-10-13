@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\BookkController;
+use App\Http\Controllers\GenreController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -16,3 +18,9 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('welcome');
 });
+
+// menampilkan halaman books
+Route::get('/books', [BookkController::class, 'index']);
+
+// menampilkkan halaman genres
+Route::get('/genres', [GenreController::class, 'index']);

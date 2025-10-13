@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Halaman Genres</title>
+</head>
+<body>
+    <h1>GENRES</h1>
+    <p>Ini adalah daftar genres</p>
+
+    <!-- Perulangan untuk menampilkan setiap buku dari variabel $books yang dikirim dari controller -->
+     @foreach ($genres as $item)
+        <ul>
+            <li>{{ $item['name'] }}</li>
+            <li>{{ $item['description'] }}</li>
+        </ul>
+     @endforeach
+
+    <h1>AUTHOR</h1>
+    <p>Ini adalah daftar author</p>
+    @foreach ($authors as $item)
+    <ul>
+        <li>{{ $ite }}</li>
+    </ul>
+    
+    @endforeach
+</body>
+</html>

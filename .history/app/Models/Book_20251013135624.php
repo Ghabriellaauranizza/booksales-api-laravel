@@ -1,0 +1,22 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Book extends Model
+{
+    private $books = [
+        [
+            'titlle' => 'Pulang',
+            'description' => 'Petualangan seorang pemuda yg kembali ke desa kelahirannya',
+            'price' => 40000,
+            'stock' => 15,
+            'cover_photo' => 'pulang.jpg',
+            'genre_id'
+        ],
+        [],
+        []
+    ];
+}

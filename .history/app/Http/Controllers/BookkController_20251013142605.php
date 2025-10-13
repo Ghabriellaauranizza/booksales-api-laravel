@@ -1,0 +1,30 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Book;
+use Illuminate\Http\Request;
+
+
+// menampilkan halaman books
+class BookkController extends Controller
+{
+    /**
+     * Method index()
+     * 
+     * Fungsi: Menampilkan halaman daftar buku.
+     * Langkah-langkah:
+     * 1. Membuat objek dari model Book.
+     * 2. Mengambil data buku menggunakan method getBooks().
+     * 3. Mengirim data buku ke view 'books' agar dapat ditampilkan.
+     */
+
+    public function index() {
+        // Membuat instance dari model Book
+        $data = new Book();
+        $books = $data->getBooks();
+
+        
+         return view('books', ['books' => $books]);
+    }
+}
