@@ -21,12 +21,17 @@ class BookkController extends Controller
 
     public function index() {
         // Membuat instance dari model Book
-        $data = new Book();
+        // $data = new Book();
 
         // Memanggil method getBooks() untuk mendapatkan daftar buku
-        $books = $data->getBooks();
+        // $books = $data->getBooks();
+
+
+        $books = Book::all();
+
 
         // Mengirim data ke view 'books.blade.php' dengan variabel $books
         return view('books', ['books' => $books]);
+
     }
 }

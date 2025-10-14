@@ -10,12 +10,12 @@
     <p>SELAMAT DATANG DITOKO BOOKSALES</p>
 
     <!-- Perulangan untuk menampilkan setiap buku dari variabel $books yang dikirim dari controller -->
-    @foreach ( $books as $item )
+    @foreach ( $books as $book )
         <ul>
-            <li>{{$item['title']}}</li>
-            <li>{{$item['description']}}</li>
-            <li>{{$item['price']}}</li>
-            <li>{{$item['stock']}}</li>
+            <li>{{$book['name']}}</li>
+            <li>{{$book['description']}}</li>
+            <li>{{$book['price']}}</li>
+            <li>{{$book['stock']}}</li>
         </ul>
     
     @endforeach

@@ -12,12 +12,8 @@ class GenreController extends Controller
     public function index() {
 
         // mengambil data genre dan author dari model
-        $genreModel = new Genre();
-        $authorModel = new Author();
-
-        // Memanggil method getGenres() dan getAuthors untuk mendapatkan daftar buku
-        $genres = $genreModel->getGenres();
-        $authors = $authorModel->getAuthors();
+        $genres = Genre::all();
+        $authors = Author::all();
 
         return view('genres', ['genres' => $genres, 'authors' => $authors]);
     }

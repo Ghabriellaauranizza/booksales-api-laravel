@@ -10,18 +10,18 @@
     <p>Ini adalah daftar genres</p>
 
     <!-- Perulangan untuk menampilkan setiap buku dari variabel $books yang dikirim dari controller -->
-     @foreach ($genres as $item)
+     @foreach ($genres as $genre)
         <ul>
-            <li>{{ $item['name'] }}</li>
-            <li>{{ $item['description'] }}</li>
+            <li>{{ $genre['name']}}</li>
+            <li>{{ $genre['description'] }}</li>
         </ul>
      @endforeach
 
     <h1>AUTHOR</h1>
     <p>Ini adalah daftar author</p>
-    @foreach ($authors as $item)
+    @foreach ($authors as $author)
     <ul>
-        <li>{{ $item['name'] }}</li>
+        <li>{{ $author['name'] }}</li>
     </ul>
     
     @endforeach
