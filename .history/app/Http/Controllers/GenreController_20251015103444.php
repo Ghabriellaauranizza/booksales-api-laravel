@@ -1,0 +1,26 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Author;
+use App\Models\Genre;
+use Illuminate\Http\Request;
+
+// menampilkan halaman genres
+class GenreController extends Controller
+{
+    public function index() {
+
+        // mengambil data genre dan author dari model
+        $genres = Genre::all();
+        $authors = Author::all();
+
+        return response()->json([
+            "success" => true,
+            "message" => "Get all resource",
+            "data" => $genres,
+
+        ]);
+    }
+        
+}

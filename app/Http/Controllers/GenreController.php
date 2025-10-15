@@ -15,7 +15,14 @@ class GenreController extends Controller
         $genres = Genre::all();
         $authors = Author::all();
 
-        return view('genres', ['genres' => $genres, 'authors' => $authors]);
+        return response()->json([
+            "success" => true,
+            "message" => "Get all resource",
+            "data" => [
+                "genres" => $genres,
+                "authors" => $authors
+            ]
+            ], 200);
     }
         
 }

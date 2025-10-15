@@ -31,7 +31,11 @@ class BookkController extends Controller
 
 
         // Mengirim data ke view 'books.blade.php' dengan variabel $books
-        return view('books', ['books' => $books]);
+        return response()->json([
+            "success" => true,
+            "message" => "Get all resource",
+            "data" => $books
+            ], 200);
 
     }
 }
