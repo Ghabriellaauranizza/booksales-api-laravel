@@ -21,8 +21,15 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 });
 
 
-// menampilkan halaman books
+// menampilkan halaman books GET
 Route::get('/books', [BookkController ::class, 'index']);
+// menampilkan halaman books POST
+Route::post('/books', [BookkController ::class, 'store']);
 
-// menampilkkan halaman genres
+
+// menampilkkan halaman genres GET
 Route::get('/genres', [GenreController::class, 'index']);
+// menampilkkan halaman genres POSTT
+Route::post('/genres', [GenreController::class, 'storeGenre']);
+// menampilkkan halaman authors POSTT
+Route::post('/authors', [GenreController::class, 'storeAuthor']);

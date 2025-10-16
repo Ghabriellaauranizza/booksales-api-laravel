@@ -7,7 +7,13 @@ use Illuminate\Database\Eloquent\Model;
 
 class Book extends Model
 {
+
+
     protected $table = "books";
+
+    protected $fillable = [
+        'name', 'description', 'price', 'stock', 'cover_photo', 'genre_id', 'author_id'
+    ];
 
     // Properti privat $books menyimpan data contoh (dummy data) buku-buku
     // private $books = [

@@ -1,0 +1,76 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Book;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
+
+// menampilkan halaman books
+class BookkController extends Controller
+{
+    /**
+     * Method index()
+     * 
+     * Fungsi: Menampilkan halaman daftar buku.
+     * Langkah-langkah:
+     * 1. Membuat objek dari model Book.
+     * 2. Mengambil data buku menggunakan method getBooks().
+     * 3. Mengirim data buku ke view 'books' agar dapat ditampilkan.
+     */
+
+    public function index() {
+        // Membuat instance dari model Book
+        // $data = new Book();
+
+        // Memanggil method getBooks() untuk mendapatkan daftar buku
+        // $books = $data->getBooks();
+
+
+        $books = Book::all();
+
+        // validasi data kosong
+        if ($books->isEmpty()) {
+            return response()->json([
+                "success" => true,
+                "message" => "Resource data not found!"
+            ], 200);
+        }
+
+        // Mengirim data ke view 'books.blade.php' dengan variabel $books
+        return response()->json([
+            "success" => true,
+            "message" => "Get all resource",
+            "data" => $books
+            ], 200);
+
+    }
+
+    public function store(Request $request) {
+        // 1. validator
+        $validator Validator::make($request->all(), [
+            'name' => 'required|string|max: 100',
+            'description' => 'required|string',
+            'price' => 'required|numeric',
+            'stock' => 'required|integer',
+            'cover_photo' => 'required|image|mimes:jpeg,jpg,png|max:2046',
+            'genre_id' => 'required|exist:genres,id',
+            'author_id' => 'required|exist'
+        ]);
+
+
+        // 2. checkkk validator eror
+
+
+        // 3. upload image
+
+
+
+        // 4. insert data
+
+
+
+
+        // 5. menampilkan pesan eror - response
+    }
+}

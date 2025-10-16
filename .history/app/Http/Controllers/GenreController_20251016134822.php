@@ -1,0 +1,52 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Author;
+use App\Models\Genre;
+use Illuminate\Http\Request;
+
+// menampilkan halaman genres
+class GenreController extends Controller
+{
+
+    // GET /api/genres
+    public function index() {
+
+        // mengambil data genre dan author dari model
+        $genres = Genre::all();
+        $authors = Author::all();
+
+        // validasi data kosong
+        if ($genres->isEmpty() && $authors->isEmpty()) {
+            return response()->json([
+                "success" => true,
+                "message" => "Resource data not found!"
+            ], 200);
+        }
+
+        return response()->json([
+            "success" => true,
+            "message" => "Get all resource",
+            "data" => [
+                "genres" => $genres,
+                "authors" => $authors
+            ]
+            ], 200);
+    }
+
+    public function store() {
+        // 1. validator
+
+
+        // 2. checkk validator error
+
+
+        // 3. upload image
+
+        // 4. insertt data
+
+        // 5. response
+    }
+        
+}
