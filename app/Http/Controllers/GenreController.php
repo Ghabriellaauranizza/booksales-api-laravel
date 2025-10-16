@@ -71,7 +71,7 @@ class GenreController extends Controller
     }
 
 
-    // POST/api/genres
+    // POST/api/author
     public function storeAuthor(Request $request) {
         // 1. validator
         $validator =  Validator ::make($request->all(), [
