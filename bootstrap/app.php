@@ -43,6 +43,24 @@ $app->singleton(
 
 /*
 |--------------------------------------------------------------------------
+| Register Middleware Alias (Custom)
+|--------------------------------------------------------------------------
+|
+| In Laravel 9, this is actually done in Kernel.php.
+| But if you still want to add it here like in Laravel 11,
+| you can manually register the middleware alias using the container’s resolution.
+*/
+
+$app->booted(function () use ($app) {
+    $kernel = $app->make(Illuminate\Contracts\Http\Kernel::class);
+    $router = $app->make(Illuminate\Routing\Router::class);
+
+    // Daftarkan alias middleware CheckRole
+    $router->aliasMiddleware('role', \App\Http\Middleware\CheckRole::class);
+});
+
+/*
+|--------------------------------------------------------------------------
 | Return The Application
 |--------------------------------------------------------------------------
 |

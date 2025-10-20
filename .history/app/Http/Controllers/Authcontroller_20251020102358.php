@@ -1,0 +1,26 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Dotenv\Validator;
+use Illuminate\Http\Request;
+
+class Authcontroller extends Controller
+{
+    public function register(Request $request) {
+        // 1. setttup validator
+        $validator = Validator::make($request->all(), [
+            'name' => 'required|string|max:225',
+            'email' => 'required|max:225|unique:users',
+            'password' => 'required|min:8'
+        ]);
+
+        // 2. cekk validator
+        if ($validator)
+        // 3. creatte user
+
+        // 4. cek keberhasilan
+
+        // 5. cekk gagal
+    }
+}

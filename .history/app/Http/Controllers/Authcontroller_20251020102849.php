@@ -1,0 +1,31 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Dotenv\Validator;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator as FacadesValidator;
+
+class Authcontroller extends Controller
+{
+    public function register(Request $request) {
+        // 1. setttup validator
+        $validator = FacadesValidator::make($request->all(), [
+            'name' => 'required|string|max:225',
+            'email' => 'required|max:225|unique:users',
+            'password' => 'required|min:8'
+        ]);
+
+        // 2. cekk validator
+        if ($validator->fails()) {
+            return response()->json($validator->errors(), 422);
+        }
+
+        // 3. creatte user
+        $user
+
+        // 4. cek keberhasilan
+
+        // 5. cekk gagal
+    }
+}

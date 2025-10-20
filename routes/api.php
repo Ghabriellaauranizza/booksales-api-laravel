@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Authcontroller;
 use App\Http\Controllers\AuthorController;
 use App\Http\Controllers\BookkController;
 use App\Http\Controllers\GenreController;
@@ -8,21 +9,41 @@ use Illuminate\Support\Facades\Route;
 
 
 
-/*
-|--------------------------------------------------------------------------
-| API Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register API routes for your application. These
-| routes are loaded by the RouteServiceProvider within a group which
-| is assigned the "api" middleware group. Enjoy building your API!
-|
-*/
 
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
 
+// Registrasi
+Route::post('/register', [Authcontroller::class, 'register']);
+
+// Login
+Route::post('/login', [Authcontroller::class, 'login']);
+
+// Logout
+Route::post('/logout', [Authcontroller::class, 'logout'])->middleware('auth:api');
+
+// menampilkan method index dan show gak harus login
+// bookk
+Route::apiResource('/books', BookkController::class)->only('index', 'show');
+// genre dan author
+    Route::apiResource('/genres', GenreController::class)->only('index', 'show');
+    Route::apiResource('/authors', AuthorController::class)->only('index', 'show');
+
+// grupp middleware login
+Route::middleware(['auth:api'])->group(function () {
+
+    // ini hanya bisa diakses oleh admin
+    Route::middleware(['role:admin'])->group(function () {
+        Route::apiResource('/books', BookkController::class)->only(['store', 'update', 'destroy']);
+        Route::apiResource('/genres', GenreController::class)->only(['store', 'update', 'destroy']);
+        Route::apiResource('/authors', AuthorController::class)->only(['store', 'update', 'destroy']);
+    });
+});
+
+// // Route khusus untuk user biasa (hanya role=user yang boleh akses)
+// Route::get('/user/profile', [AuthController::class, 'profile'])
+//     ->middleware('role:user');
 
 // // menampilkan halaman books GET
 // Route::get('/books', [BookkController ::class, 'index']);
@@ -38,7 +59,7 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 // Route::post('/books/{id}', [BookkController::class, 'update']);
 
 // kode route book diatas disederhanakan
-Route::apiResource('/books', BookkController::class);
+// Route::apiResource('/books', BookkController::class);
 
 
 // // menampilkkan halaman genres GET
@@ -47,11 +68,11 @@ Route::apiResource('/books', BookkController::class);
 // Route::post('/genres', [GenreController::class, 'storeGenre']);
 
 // kode route genres diatas disederhanakan
-Route::apiResource('/genres', GenreController::class);
+// Route::apiResource('/genres', GenreController::class);
 
 // // menampilkkan halaman authors POSTT
 // Route::post('/authors', [GenreController::class, 'storeAuthor']);
 
 // kode route authors diatas disederhanakan
-Route::apiResource('/authors', AuthorController::class);
+// Route::apiResource('/authors', AuthorController::class);
 
