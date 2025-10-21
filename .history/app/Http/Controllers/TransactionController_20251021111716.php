@@ -1,0 +1,48 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Transaction;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
+
+class TransactionController extends Controller
+{
+    public function index() {
+        $transactions = Transaction::with('user', 'book')->get();
+
+        // validasi data kosong
+        if ($transactions->isEmpty()) {
+            return response()->json([
+                "success" => true,
+                "message" => "Resource data not found!"
+            ], 200);
+        }
+
+        // Mengirim data ke view 'books.blade.php' dengan variabel $books
+        return response()->json([
+            "success" => true,
+            "message" => "Get all resource",
+            "data" => $transactions
+            ], 200);
+    }
+
+    public function store() {
+        // 1. validator & cek validator
+        $validator = Validator::make($request->all)
+        // 2. generate order number -> unique | ORD-0003
+
+        // 3. ambil user yg sedang login (dengan token) & cekk login (apakah ada datta user?)
+
+        // 4. mencari datta buku dari request
+
+        // 5. cek stokk buku
+
+        // 6. hitung total harga = price * quantity (exmpl = 250000 * 2)
+
+        // 7. kurangi stokk buku (update ke data bukku) 
+
+        // 8. simppan data transaksi
+    }
+
+}

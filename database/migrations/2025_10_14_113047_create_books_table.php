@@ -20,13 +20,17 @@ return new class extends Migration
             $table->integer('price');
             $table->integer('stock');
             $table->string('cover_photo');
-            $table->unsignedBigInteger('genre_id'); // relasi ke tabel genre
-            $table->unsignedBigInteger('author_id'); // relasi ke tabel author
+            // $table->unsignedBigInteger('genre_id'); // relasi ke tabel genre
+            // $table->unsignedBigInteger('author_id'); // relasi ke tabel author
             $table->timestamps();
 
             // relasi ke tabel foreign key
-            $table->foreign('genre_id')->references('id')->on('genres')->onDelete('cascade');
-            $table->foreign('author_id')->references('id')->on('authors')->onDelete('cascade');
+            $table->foreignId('genre_id')->constrained('genres')->onDelete('cascade'); // membuat relasi terbaru
+            $table->foreignId('author_id')->constrained('authors')->onDelete('cascade'); // membuat relasi terbaru
+
+            
+            // $table->foreign('genre_id')->references('id')->on('genres')->onDelete('cascade');
+            // $table->foreign('author_id')->references('id')->on('authors')->onDelete('cascade');
         });
     }
 

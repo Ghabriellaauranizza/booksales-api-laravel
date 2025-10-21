@@ -4,6 +4,7 @@ use App\Http\Controllers\Authcontroller;
 use App\Http\Controllers\AuthorController;
 use App\Http\Controllers\BookkController;
 use App\Http\Controllers\GenreController;
+use App\Http\Controllers\TransactionController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -27,19 +28,32 @@ Route::post('/logout', [Authcontroller::class, 'logout'])->middleware('auth:api'
 // bookk
 Route::apiResource('/books', BookkController::class)->only('index', 'show');
 // genre dan author
-    Route::apiResource('/genres', GenreController::class)->only('index', 'show');
-    Route::apiResource('/authors', AuthorController::class)->only('index', 'show');
+Route::apiResource('/genres', GenreController::class)->only('index', 'show');
+Route::apiResource('/authors', AuthorController::class)->only('index', 'show');
+
 
 // grupp middleware login
 Route::middleware(['auth:api'])->group(function () {
+
+    // transactions
+    Route::apiResource('/transactions', TransactionController::class)->only(['index', 'store', 'show']);
+
 
     // ini hanya bisa diakses oleh admin
     Route::middleware(['role:admin'])->group(function () {
         Route::apiResource('/books', BookkController::class)->only(['store', 'update', 'destroy']);
         Route::apiResource('/genres', GenreController::class)->only(['store', 'update', 'destroy']);
         Route::apiResource('/authors', AuthorController::class)->only(['store', 'update', 'destroy']);
+        Route::apiResource('/transactions', TransactionController::class)->only(['update', 'destroy']);
     });
 });
+
+
+
+
+
+
+// -------------------------HISTORY BELAJAR----------------------------------
 
 // // Route khusus untuk user biasa (hanya role=user yang boleh akses)
 // Route::get('/user/profile', [AuthController::class, 'profile'])

@@ -1,0 +1,28 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Transaction;
+use Illuminate\Http\Request;
+
+class TransactionController extends Controller
+{
+    public function index() {
+        $transactions = Transaction::all();
+
+        // validasi data kosong
+        if ($books->isEmpty()) {
+            return response()->json([
+                "success" => true,
+                "message" => "Resource data not found!"
+            ], 200);
+        }
+
+        // Mengirim data ke view 'books.blade.php' dengan variabel $books
+        return response()->json([
+            "success" => true,
+            "message" => "Get all resource",
+            "data" => $books
+            ], 200);
+    }
+}
